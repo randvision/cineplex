@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+     font-family: 'Josefin Sans', sans-serif;
+}
+
+body {
+    background: #020410;
+    min-height: 100vh;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+
+
+.background {
+    width: 100%;
+    height: 100vh;
+    background: url('../thamnels/cover.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+    filter: blur(3px);
+
+}
+.background2 {
+    width: 100%;
+    height: 100vh;
+    background-color: #00000085;
+    background-size: cover;
+    background-position: center;
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    max-width: 1200px;
+    min-height: 550px;
+    background: url('../thamnels/cover.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 40px;
+    box-shadow: 0 0 10px #000000;
+    margin-top: 20px;
+    transition: 0.5s ease;
+    display: flex;
+}
+
+.container:hover {
+    box-shadow: 0 0 7px #9147a7;
+}
+
+.container .content {
+    width: 58%;
+    padding: 40px;
+    color: #e4e4e4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.container .logreg-box {
+    width: 42%;
+    position: relative;
+    overflow: hidden;
+}
+
+.container h2 {
+    font-size: clamp(24px, 4vw, 50px);
+}
+
+.text-sci p {
+    font-size: clamp(12px, 1.5vw, 16px);
+    margin: 20px 0;
+}
+
+.text-sci h2 {
+    font-size: clamp(20px, 3vw, 40px);
+}
+
+.text-sci h2 span {
+    font-size: clamp(16px, 2vw, 25px);
+}
+
+.logreg-box .form-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    color: #e4e4e4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    border-radius: 0 40px 40px 0;
+    padding: 20px;
+}
+
+.logreg-box .form-box.login {
+    transform: translateX(0);
+    transition: transform .6s ease;
+}
+
+.logreg-box.active .form-box.login {
+    transform: translateX(100%);
+}
+
+.logreg-box .form-box.register {
+    transform: translateX(100%);
+    transition: transform .6s ease;
+}
+
+.logreg-box.active .form-box.register {
+    transform: translateX(0);
+
+}
+
+.form-box h2 {
+    font-size: clamp(20px, 2.5vw, 32px);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-box.register {
+    transition: opacity 0.5s ease, visibility 0s;
+}
+
+.form-box.register[style*="visibility: hidden"] {
+    height: 100%;
+    width: 100%;
+}
+
+.form-box .input-box {
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #e4e4e4;
+    margin: 20px 0;
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #e4e4e4;
+    font-weight: 500;
+    padding: 0 40px 0 5px;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: 500;
+    pointer-events: none;
+    transition: .5s ease;
+}
+
+.input-box input:focus~label,
+.input-box input:valid~label {
+    top: -5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    font-size: 19px;
+}
+
+.form-box .rem-forget {
+    font-size: clamp(10px, 1vw, 11.5px);
+    font-weight: 500;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.rem-forget a {
+    color: #e4e4e4;
+    text-decoration: none;
+}
+
+.rem-forget a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    width: 100%;
+    height: 45px;
+    background: rgba(126, 34, 206, 0.785);
+    border: none;
+    outline: none;
+    color: #e4e4e4;
+    border-radius: 6px;
+    transition: .5s ease;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.btn:hover {
+    box-shadow: 0 0 10px #834d8e;
+}
+
+.form-box .login-res {
+    font-size: clamp(12px, 1.2vw, 14.5px);
+    font-weight: 500;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.login-res a {
+    color: #e4e4e4;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-res a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .container .content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .container .logreg-box {
+        width: 100%;
+        position: static;
+    }
+
+    .logreg-box .form-box {
+        border-radius: 0 0 40px 40px;
+        padding: 30px;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+
+    .search-bar {
+        width: 100%;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-box .input-box {
+        margin: 15px 0;
+    }
+
+    .btn {
+        height: 40px;
+    }
+}
